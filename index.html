@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tự Học Nghị Định 207/2026/NĐ-CP — Cổng Tra Cứu Kỹ Sư Xây Dựng</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            berry: '#CB7087',      // Hồng mận đậm (màu nhấn chính, nút bấm, viền active)
+            berryDark: '#A85268',  // Sắc độ đậm khi hover
+            mauve: '#EDBECA',      // Hồng phấn trung tính (viền thẻ, badge, thanh tiến độ)
+            blush: '#FFD6DC',      // Hồng nhạt (nền nổi bật/tóm tắt)
+            ivory: '#FFF1E4',      // Kem ấm (nền tổng thể trang web)
+            ink: '#3D1F28',        // Chữ tối sắc nét đảm bảo độ tương phản cao
+            inkMuted: '#68404C',   // Chữ phụ
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFF1E4;
+      color: #3D1F28;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Thanh cuộn đồng bộ bảng màu */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF1E4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #EDBECA;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #CB7087;
+    }
+    /* Lưới điểm tọa độ kỹ thuật tinh tế */
+    .blueprint-grid {
+      background-color: #FFF1E4;
+      background-image: radial-gradient(rgba(203, 112, 135, 0.22) 0.9px, transparent 0.9px);
+      background-size: 18px 18px;
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(61, 31, 40, 0.10), 0 4px 10px -3px rgba(203, 112, 135, 0.15);
+      border-color: #CB7087;
+    }
+    /* Bôi sáng từ khóa tìm kiếm */
+    mark {
+      background-color: #FFD6DC;
+      color: #3D1F28;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+      border-bottom: 1.5px solid #CB7087;
+    }
+    .modal-backdrop {
+      background-color: rgba(61, 31, 40, 0.55);
+      backdrop-filter: blur(3px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans text-ink">
+
+  <!-- THANH TIÊU ĐỀ TRÊN CÙNG (#CB7087) -->
+  <header class="sticky top-0 z-30 bg-berry text-white border-b border-berryDark shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Trái: Thương hiệu & Nút mở menu mobile -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobileMenuBtn" aria-label="Mở danh mục" class="lg:hidden p-2 rounded-lg text-white/90 hover:text-white hover:bg-berryDark focus:outline-none transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-ivory text-berry flex items-center justify-center shrink-0 border border-blush shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm sm:text-base tracking-tight text-white truncate">NĐ 207/2026/NĐ-CP</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-ivory text-ink border border-blush">KỸ SƯ XÂY DỰNG</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-ivory/95 truncate">Quản lý chất lượng, thi công & bảo trì công trình xây dựng</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Giữa/Phải: Ô tra cứu nhanh + Nút Hỏi AI Gemini -->
+      <div class="flex items-center gap-2.5 flex-1 max-w-xl justify-end">
+        <div class="relative flex-1 max-w-md">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-inkMuted">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Tra cứu nhanh: Điều 14, 24 giờ, hoàn công, sự cố..."
+            class="w-full bg-ivory text-sm text-ink placeholder-inkMuted/70 pl-9 pr-8 py-2 rounded-lg border border-mauve focus:outline-none focus:border-white focus:ring-2 focus:ring-blush transition"
+          />
+          <button id="clearSearchBtn" title="Xóa tìm kiếm" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-inkMuted hover:text-berry">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="openGeminiBtn"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-ivory hover:bg-blush text-ink text-xs sm:text-sm font-bold shadow-xs border border-blush shrink-0 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-berry" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+          <span class="hidden sm:inline">Hỏi AI Gemini</span>
+          <span class="sm:hidden">AI</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KHUNG NỘI DUNG CHÍNH -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- LỚP PHỦ MENU MOBILE -->
+    <div id="sidebarOverlay" class="fixed inset-0 z-30 bg-ink/40 hidden lg:hidden"></div>
+
+    <!-- THANH ĐIỀU HƯỚNG BÊN TRÁI -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-30 w-72 h-[calc(100vh-4rem)] bg-blush border-r border-mauve flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+      <!-- Tiến độ học tập -->
+      <div class="p-4 border-b border-mauve bg-ivory/80">
+        <div class="flex items-center justify-between text-xs font-bold text-ink mb-1.5">
+          <span>TIẾN ĐỘ TỰ HỌC</span>
+          <span id="progressText" class="font-mono text-berry">0/32 thẻ</span>
+        </div>
+        <div class="w-full bg-mauve/70 rounded-full h-2.5 overflow-hidden p-0.5">
+          <div id="progressBar" class="bg-berry h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between text-[11px] text-inkMuted">
+          <span>Hiệu lực: 01/7/2026</span>
+          <button id="filterLearnedBtn" class="text-berry hover:underline font-bold cursor-pointer">Lọc chưa học</button>
+        </div>
+      </div>
+
+      <!-- Danh sách 7 chủ đề -->
+      <nav id="topicNav" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+        <!-- Được tạo động bằng JS -->
+      </nav>
+
+      <!-- Thông tin nguồn văn bản -->
+      <div class="p-3.5 border-t border-mauve bg-ivory/85 text-[11px] text-inkMuted space-y-1">
+        <div class="font-bold text-ink">Nguồn dữ liệu duy nhất:</div>
+        <div>Nghị định số 207/2026/NĐ-CP ngày 15/6/2026 của Chính phủ (54 Điều, 11 Phụ lục).</div>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC HIỂN THỊ THẺ KIẾN THỨC -->
+    <main class="flex-1 min-w-0 blueprint-grid p-4 sm:p-6 lg:p-8">
+      <!-- Bảng giới thiệu chủ đề đang chọn -->
+      <div class="bg-white/95 rounded-xl border border-mauve p-4 sm:p-5 mb-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="currentTopicBadge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-berry text-white">TỔNG HỢP</span>
+            <span class="text-xs text-inkMuted font-mono bg-ivory px-2 py-0.5 rounded border border-mauve">Căn cứ Luật Xây dựng số 135/2025/QH15</span>
+          </div>
+          <h1 id="currentTopicTitle" class="text-lg sm:text-xl font-bold text-ink">Toàn cảnh Nghị định 207/2026/NĐ-CP</h1>
+          <p id="currentTopicDesc" class="text-xs sm:text-sm text-inkMuted mt-1">Hệ thống 32 thẻ kiến thức cô đọng từ 54 Điều và 11 Phụ lục, kèm trích dẫn Điều/Khoản/Trang gốc.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="resetProgressBtn" class="px-3 py-1.5 rounded-lg border border-mauve bg-ivory hover:bg-blush text-xs font-semibold text-ink transition cursor-pointer">
+            Đặt lại tiến độ
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh trạng thái lọc / tìm kiếm -->
+      <div id="searchStatusBar" class="hidden mb-4 px-4 py-2.5 rounded-lg bg-blush border border-berry/40 flex items-center justify-between text-xs sm:text-sm text-ink">
+        <span id="searchStatusText" class="font-medium">Đang hiển thị kết quả tìm kiếm...</span>
+        <button id="resetSearchLink" class="font-bold text-berry underline hover:text-berryDark cursor-pointer">Xóa bộ lọc</button>
+      </div>
+
+      <!-- Lưới thẻ kiến thức -->
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Được render bằng JS -->
+      </div>
+
+      <!-- Trạng thái không tìm thấy kết quả -->
+      <div id="emptyState" class="hidden bg-white/95 rounded-xl border border-mauve p-10 text-center">
+        <div class="w-12 h-12 rounded-full bg-blush text-berry flex items-center justify-center mx-auto mb-3 border border-mauve">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-ink">Không tìm thấy thẻ kiến thức phù hợp</h3>
+        <p class="text-sm text-inkMuted mt-1 max-w-md mx-auto">Thử từ khóa khác (ví dụ: "nghiệm thu", "vật liệu", "24 giờ", "hoàn công", "bảo hành", "sự cố") hoặc hỏi trực tiếp trợ lý AI Gemini.</p>
+        <button id="emptyAskGeminiBtn" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-berry text-white text-sm font-semibold hover:bg-berryDark cursor-pointer">
+          Hỏi AI Gemini về nội dung này
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL XEM CHI TIẾT THẺ -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-ivory rounded-2xl border-2 border-mauve shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-berry text-white flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="modalTopicTag" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-ivory text-ink">CHỦ ĐỀ</span>
+            <span id="modalSourceTag" class="px-2 py-0.5 rounded text-[11px] font-mono bg-berryDark text-white border border-blush/40">Nguồn</span>
+          </div>
+          <h2 id="modalTitle" class="text-base sm:text-lg font-bold leading-snug">Tiêu đề thẻ</h2>
+        </div>
+        <button id="closeDetailModal" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-berryDark cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm text-ink leading-relaxed bg-ivory">
+        <!-- Nội dung chi tiết -->
+      </div>
+
+      <div class="px-5 py-3.5 bg-blush border-t border-mauve flex flex-wrap items-center justify-between gap-2">
+        <button id="modalToggleLearnedBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border transition cursor-pointer">
+          <!-- Nút đánh dấu đã học -->
+        </button>
+        <button id="modalAskGeminiBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-berry hover:bg-berryDark text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+          <svg class="w-4 h-4 text-blush" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+          </svg>
+          Hỏi sâu AI Gemini về điều khoản này
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NGĂN CHAT TRỢ LÝ AI GEMINI -->
+  <div id="geminiModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-end">
+    <div class="bg-ivory w-full max-w-lg h-full shadow-2xl border-l border-mauve flex flex-col">
+      <!-- Đầu ngăn chat -->
+      <div class="px-5 py-4 bg-berry text-white flex items-center justify-between border-b border-berryDark">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-ivory text-berry flex items-center justify-center shadow-2xs">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">Trợ lý AI Gemini — NĐ 207/2026/NĐ-CP</h3>
+            <p class="text-[11px] text-ivory/95">Tra cứu & giải đáp bám sát 100% nội dung Nghị định</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="toggleApiKeyBtn" title="Cấu hình Gemini API Key (tùy chọn)" class="px-2.5 py-1 rounded text-[11px] font-mono font-semibold bg-ivory text-ink hover:bg-blush border border-blush cursor-pointer">
+            API Key
+          </button>
+          <button id="closeGeminiModal" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-berryDark cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bảng nhập API Key tùy chọn -->
+      <div id="apiKeyPanel" class="hidden px-5 py-3 bg-blush border-b border-mauve text-xs space-y-2">
+        <div class="font-bold text-ink">Kết nối trực tiếp Gemini API (Tùy chọn)</div>
+        <p class="text-inkMuted leading-relaxed">App đã tích hợp sẵn bộ tra cứu thông minh ngoại tuyến trên toàn bộ dữ liệu Nghị định 207/2026/NĐ-CP. Nếu muốn hỏi đáp ngôn ngữ tự nhiên nâng cao qua Google Gemini API, nhập khóa API của bạn (lưu cục bộ trên trình duyệt):</p>
+        <div class="flex gap-2">
+          <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-1.5 rounded border border-mauve bg-ivory font-mono text-xs text-ink focus:outline-none focus:border-berry" />
+          <button id="saveApiKeyBtn" class="px-3 py-1.5 rounded bg-berry text-white font-bold hover:bg-berryDark cursor-pointer">Lưu</button>
+        </div>
+      </div>
+
+      <!-- Gợi ý câu hỏi nhanh -->
+      <div class="px-4 py-2.5 bg-blush/75 border-b border-mauve flex gap-1.5 overflow-x-auto shrink-0">
+        <button class="quick-prompt shrink-0 px-2.5 py-1 rounded-full bg-ivory border border-mauve hover:border-berry hover:bg-white text-[11px] font-semibold text-ink cursor-pointer" data-q="Quy trình nghiệm thu vật liệu đầu vào gồm những gì?">Nghiệm thu vật liệu đầu vào</button>
+        <button class="quick-prompt shrink-0 px-2.5 py-1 rounded-full bg-ivory border border-mauve hover:border-berry hover:bg-white text-[11px] font-semibold text-ink cursor-pointer" data-q="Thời hạn giám sát phải nghiệm thu công việc là bao lâu?">Thời hạn nghiệm thu 24h</button>
+        <button class="quick-prompt shrink-0 px-2.5 py-1 rounded-full bg-ivory border border-mauve hover:border-berry hover:bg-white text-[11px] font-semibold text-ink cursor-pointer" data-q="Khi nào dùng mẫu dấu bản vẽ hoàn công số 1 và số 2?">Mẫu dấu hoàn công</button>
+        <button class="quick-prompt shrink-0 px-2.5 py-1 rounded-full bg-ivory border border-mauve hover:border-berry hover:bg-white text-[11px] font-semibold text-ink cursor-pointer" data-q="Thời hạn và mức tiền bảo hành công trình quy định thế nào?">Bảo hành công trình</button>
+        <button class="quick-prompt shrink-0 px-2.5 py-1 rounded-full bg-ivory border border-mauve hover:border-berry hover:bg-white text-[11px] font-semibold text-ink cursor-pointer" data-q="Quy định báo cáo khi xảy ra sự cố công trình xây dựng?">Báo cáo sự cố 24h</button>
+      </div>
+
+      <!-- Khung tin nhắn chat -->
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-ivory">
+        <div class="bg-white border border-mauve rounded-xl p-3.5 text-xs sm:text-sm text-ink shadow-2xs space-y-2">
+          <div class="font-bold text-berry flex items-center gap-1.5">
+            <span>Xin chào Kỹ sư! Tôi là Trợ lý AI Nghị định 207/2026/NĐ-CP.</span>
+          </div>
+          <p class="text-inkMuted">Bạn có thể hỏi bất kỳ quy định nào về: <strong class="text-ink">khởi công, quản lý vật tư, trách nhiệm nhà thầu, nhật ký thi công, bản vẽ hoàn công, nghiệm thu, kiểm tra công tác nghiệm thu, bảo hành, bảo trì, hoặc xử lý sự cố</strong>. Mọi câu trả lời đều trích dẫn rõ Điều, Khoản và Trang trong tài liệu.</p>
+          <div class="pt-1">
+            <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-berry hover:underline">
+              Mở phiên chat Gemini đầy đủ trên tab mới ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ô nhập câu hỏi -->
+      <form id="geminiChatForm" class="p-3.5 bg-blush border-t border-mauve flex items-center gap-2">
+        <input
+          id="geminiPromptInput"
+          type="text"
+          placeholder="Nhập câu hỏi về Nghị định 207/2026/NĐ-CP..."
+          class="flex-1 px-3.5 py-2.5 rounded-xl border border-mauve bg-ivory text-ink placeholder-inkMuted/70 text-sm focus:outline-none focus:border-berry focus:ring-1 focus:ring-berry"
+          required
+        />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-berry hover:bg-berryDark text-white text-sm font-bold shrink-0 transition cursor-pointer">
+          Gửi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DỮ LIỆU KIẾN THỨC & LOGIC XỬ LÝ -->
+  <script>
+    const TOPICS = [
+      {
+        id: 'all',
+        code: 'TỔNG HỢP',
+        name: 'Tất cả chủ đề (32 thẻ)',
+        desc: 'Toàn bộ 32 thẻ kiến thức cốt lõi của Nghị định 207/2026/NĐ-CP (54 Điều, 11 Phụ lục) chia theo 7 nhóm nghiệp vụ kỹ thuật xây dựng.'
+      },
+      {
+        id: 'chung',
+        code: 'CHỦ ĐỀ 1',
+        name: 'Quy định chung & Phân loại',
+        desc: 'Hiệu lực, giải thích từ ngữ, phân loại công trình theo kết cấu & công năng, nguyên tắc quản lý và ứng dụng BIM/CNTT (Điều 1–5, 10–11; Phụ lục I).'
+      },
+      {
+        id: 'kiemdinh',
+        code: 'CHỦ ĐỀ 2',
+        name: 'Thí nghiệm, Quan trắc, Kiểm định',
+        desc: 'Thí nghiệm chuyên ngành, quan trắc thi công, thí nghiệm đối chứng, kiểm định xây dựng và giám định xây dựng (Điều 6–9).'
+      },
+      {
+        id: 'khoidau_vattu',
+        code: 'CHỦ ĐỀ 3',
+        name: 'Khởi công, Công trường & Vật tư',
+        desc: 'Thông báo khởi công, biển báo công trường, kiểm soát vật liệu/cấu kiện/thiết bị đầu vào và hồ sơ CO/CQ/hợp quy (Điều 12–14; Phụ lục V).'
+      },
+      {
+        id: 'trachnhiem_hs',
+        code: 'CHỦ ĐỀ 4',
+        name: 'Trách nhiệm Chủ thể, Nhật ký & Hoàn công',
+        desc: 'Nghĩa vụ Nhà thầu thi công, Chủ đầu tư, Người lao động, TVGS, Giám sát tác giả; Nhật ký & Bản vẽ hoàn công (Điều 15–21; Phụ lục II, III, IV).'
+      },
+      {
+        id: 'nghiemthu_bangiao',
+        code: 'CHỦ ĐỀ 5',
+        name: 'Nghiệm thu, Kiểm tra NN & Bàn giao',
+        desc: 'Nghiệm thu công việc (mốc 24h), giai đoạn, hoàn thành, từng phần/có điều kiện; thẩm quyền kiểm tra của cơ quan nhà nước và bàn giao (Điều 22–31; Phụ lục VI–X).'
+      },
+      {
+        id: 'baohanh_baotri',
+        code: 'CHỦ ĐỀ 6',
+        name: 'Bảo hành, Bảo trì & An toàn khai thác',
+        desc: 'Thời hạn và mức tiền bảo hành (3%–5%), quy trình/kế hoạch bảo trì, đánh giá an toàn công trình, xử lý công trình nguy hiểm/hết hạn/phá dỡ (Điều 32–44; Phụ lục XI).'
+      },
+      {
+        id: 'suco_hieuluc',
+        code: 'CHỦ ĐỀ 7',
+        name: 'Sự cố công trình & Hiệu lực',
+        desc: 'Quy trình báo cáo 24h, giải quyết và giám định nguyên nhân sự cố công trình, sự cố máy/thiết bị thi công và điều khoản chuyển tiếp (Điều 45–54).'
+      }
+    ];
+
+    const CARDS = [
+      // CHỦ ĐỀ 1: QUY ĐỊNH CHUNG & PHÂN LOẠI
+      {
+        id: 'c1',
+        topic: 'chung',
+        badge: 'Hiệu lực & Phạm vi',
+        source: 'Điều 1, Điều 52 (Trang 1–2, 66)',
+        title: 'Hiệu lực thi hành & Văn bản bị thay thế',
+        summary: 'Nghị định 207/2026/NĐ-CP ban hành ngày 15/6/2026, chính thức có hiệu lực từ ngày 01/7/2026, thay thế hoàn toàn Nghị định 06/2021/NĐ-CP.',
+        bullets: [
+          'Quy định chi tiết Luật Xây dựng số 135/2025/QH15 về quản lý chất lượng, thi công xây dựng và bảo trì công trình trên lãnh thổ Việt Nam.',
+          'Từ ngày 01/7/2026: Nghị định 06/2021/NĐ-CP cùng các nghị định sửa đổi (35/2023, 175/2024, 14/2026, 67/2026) chính thức hết hiệu lực.',
+          'Bãi bỏ một số điều khoản liên quan tại NĐ 140/2025, NĐ 144/2025 và NĐ 11/2013 về bàn giao công trình khu đô thị.'
+        ],
+        details: 'Nghị định áp dụng đối với mọi cơ quan, tổ chức, cá nhân trong nước và nước ngoài có liên quan đến quản lý chất lượng, thi công và bảo trì công trình xây dựng tại Việt Nam (Khoản 2 Điều 1, Trang 2).'
+      },
+      {
+        id: 'c2',
+        topic: 'chung',
+        badge: 'Phân loại công trình',
+        source: 'Điều 3, Phụ lục I (Trang 4–5, 69–75)',
+        title: 'Phân loại công trình theo kết cấu và công năng sử dụng',
+        summary: 'Công trình được phân loại theo 2 tiêu chí: tính chất kết cấu và 6 nhóm công năng sử dụng tại Phụ lục I.',
+        bullets: [
+          'Theo kết cấu: Nhà/kết cấu dạng nhà; cầu, đường, hầm, cảng; trụ, tháp, bể chứa, silô, tường chắn, đê, đập, kè; kết cấu dạng đường ống; kết cấu khác.',
+          'Theo công năng (6 nhóm): (I) Dân dụng; (II) Sản xuất công nghiệp; (III) Hạ tầng kỹ thuật; (IV) Giao thông vận tải; (V) Nông nghiệp & Môi trường; (VI) Quốc phòng, an ninh.',
+          'Công trình năng lượng (nhiệt điện, thủy điện, điện mặt trời trừ áp mái, điện gió, trạm biến áp, đường dây...) thuộc nhóm Công trình công nghiệp (Mục II.5 Phụ lục I, Trang 72).'
+        ],
+        details: 'Công năng sử dụng có thể được tạo ra bởi một công trình độc lập, một tổ hợp công trình hoặc một dây chuyền công nghệ gồm nhiều hạng mục tương hỗ (Khoản 1 Điều 3, Trang 5).'
+      },
+      {
+        id: 'c3',
+        topic: 'chung',
+        badge: 'Nguyên tắc & Trách nhiệm',
+        source: 'Điều 4, Điều 5 (Trang 5–7)',
+        title: 'Nguyên tắc quản lý & Phân định trách nhiệm Chủ thể (Tổng thầu – Thầu phụ – EPC)',
+        summary: 'Nghiệm thu của Chủ đầu tư không làm giảm trách nhiệm của nhà thầu. Tổng thầu chịu trách nhiệm toàn diện phần việc của thầu phụ.',
+        bullets: [
+          'Nhà thầu chính chịu trách nhiệm trước Chủ đầu tư về toàn bộ công việc do nhà thầu phụ thực hiện (Khoản 3 Điều 4, Trang 5).',
+          'Hợp đồng EPC / Chìa khóa trao tay: Có thể thỏa thuận giao nhà thầu EPC thực hiện một số nội dung giám sát thi công, nhưng CĐT vẫn phải kiểm tra và trực tiếp tổ chức nghiệm thu hoàn thành (Khoản 4, 5 Điều 5, Trang 7).',
+          'Liên danh nhà thầu: Phải có văn bản thỏa thuận liên danh phân định rõ phạm vi, khối lượng, trách nhiệm đứng đầu và trách nhiệm riêng từng thành viên (Khoản 6 Điều 5, Trang 7).'
+        ],
+        details: 'Tất cả quyền, nghĩa vụ và phân định trách nhiệm giữa các chủ thể phải được thể hiện rõ trong hợp đồng xây dựng (Khoản 7 Điều 5, Trang 7).'
+      },
+      {
+        id: 'c4',
+        topic: 'chung',
+        badge: 'Chuyển đổi số & BIM',
+        source: 'Điều 11 (Trang 12)',
+        title: 'Ứng dụng công nghệ thông tin, BIM và Hồ sơ điện tử',
+        summary: 'Cho phép lập hồ sơ hoàn thành công trình dưới dạng tập tin điện tử theo pháp luật về giao dịch điện tử.',
+        bullets: [
+          'Chủ đầu tư và nhà thầu được thỏa thuận áp dụng giải pháp CNTT, mô hình thông tin công trình (BIM) để quản lý thi công, chất lượng, nghiệm thu và bàn giao.',
+          'Được lập hồ sơ thuộc danh mục hồ sơ hoàn thành (Phụ lục VII) dưới dạng điện tử, bảo đảm tính chính xác, trung thực và bảo mật.',
+          'Lưu ý bắt buộc: Khi cơ quan nhà nước có thẩm quyền yêu cầu, các hồ sơ điện tử phải được trích xuất, in thành bản giấy và được Chủ đầu tư xác nhận (Khoản 2 Điều 11).'
+        ],
+        details: 'Quy định tại Điều 11 (Trang 12) tạo hành lang pháp lý chính thức cho việc số hóa nhật ký, bảng theo dõi tọa độ lắp đặt và biên bản nghiệm thu điện tử trên công trường.'
+      },
+      {
+        id: 'c5',
+        topic: 'chung',
+        badge: 'Nhà ở riêng lẻ',
+        source: 'Điều 10 (Trang 10–12)',
+        title: 'Phân cấp quản lý thiết kế & thi công nhà ở riêng lẻ',
+        summary: 'Chia 3 ngưỡng quy mô: dưới 3 tầng (<250m², <12m), dưới 7 tầng (hoặc 1 hầm), và từ 7 tầng trở lên (hoặc từ 2 hầm).',
+        bullets: [
+          'Dưới 3 tầng, không hầm, tổng sàn < 250 m², cao < 12 m: Chủ nhà được tự tổ chức thiết kế.',
+          'Dưới 7 tầng hoặc có 01 tầng hầm (trừ trường hợp trên): Bắt buộc tổ chức/cá nhân có chuyên môn, kinh nghiệm thiết kế.',
+          'Từ 7 tầng trở lên hoặc từ 02 tầng hầm trở lên: Phải tuân thủ quy chuẩn PCCC và chủ nhà bắt buộc tổ chức thi công, giám sát thi công theo quy định của Nghị định này.'
+        ],
+        details: 'Mọi công trình nhà ở riêng lẻ đều phải lắp đặt biển báo công trình tại cổng ra vào công trường hiển thị rõ thông tin chủ sở hữu, quy mô, ngày khởi công/hoàn thành (Khoản 3 Điều 10, Trang 11).'
+      },
+
+      // CHỦ ĐỀ 2: THÍ NGHIỆM, QUAN TRẮC, KIỂM ĐỊNH
+      {
+        id: 'c6',
+        topic: 'kiemdinh',
+        badge: 'Thí nghiệm xây dựng',
+        source: 'Điều 6 (Trang 7–8)',
+        title: 'Thí nghiệm chuyên ngành xây dựng trong quá trình thi công',
+        summary: 'Việc lấy mẫu và thực hiện thí nghiệm phải được giám sát chặt chẽ theo kế hoạch tổ chức thí nghiệm đã được chấp thuận.',
+        bullets: [
+          'Phải do tổ chức, cá nhân có đủ điều kiện năng lực thực hiện và chịu trách nhiệm về tính trung thực, chính xác của số liệu.',
+          'Nhà thầu thi công có trách nhiệm tổ chức thực hiện thí nghiệm theo hợp đồng, kế hoạch thí nghiệm đã được chấp thuận và quy chuẩn/tiêu chuẩn áp dụng.',
+          'Quá trình lấy mẫu, thí nghiệm tại hiện trường phải có sự giám sát theo kế hoạch đã duyệt (Khoản 4 Điều 6, Trang 8).'
+        ],
+        details: 'Phòng thí nghiệm chuyên ngành của nhà thầu hoặc do nhà thầu thuê phải trực tiếp thực hiện công tác thí nghiệm để bảo đảm đánh giá chính xác chất lượng vật liệu, cấu kiện (Khoản 7 Điều 15, Trang 17).'
+      },
+      {
+        id: 'c7',
+        topic: 'kiemdinh',
+        badge: 'Quan trắc công trình',
+        source: 'Điều 7 (Trang 8)',
+        title: 'Quan trắc công trình trong quá trình thi công xây dựng',
+        summary: 'Thực hiện theo chỉ dẫn kỹ thuật hoặc bắt buộc ngay khi công trình có dấu hiệu sụt, trượt, lún, nghiêng, nứt bất thường.',
+        bullets: [
+          'Trường hợp bắt buộc: (a) Theo chỉ dẫn kỹ thuật, thiết kế duyệt, biện pháp thi công; (b) Khi công trình bị sụt, trượt, lún, nghiêng, nứt hoặc biểu hiện bất thường.',
+          'Nhà thầu thi công tổ chức thực hiện và tổng hợp kết quả quan trắc theo từng chu kỳ đúng đề cương được chấp thuận.',
+          'Nếu công trình có nhiều gói thầu/nhà thầu: CĐT và các nhà thầu thỏa thuận giao một nhà thầu quan trắc chung hoặc thuê đơn vị quan trắc độc lập.'
+        ],
+        details: 'Số liệu quan trắc phải được lưu giữ trong hồ sơ hoàn thành công trình (Mục III.5 Phụ lục VII, Trang 93).'
+      },
+      {
+        id: 'c8',
+        topic: 'kiemdinh',
+        badge: 'Kiểm định & Đối chứng',
+        source: 'Điều 8 (Trang 8–9)',
+        title: 'Thí nghiệm đối chứng, kiểm định xây dựng & thử tải kết cấu',
+        summary: 'Bên nào gây ra lỗi chất lượng thì bên đó phải chịu toàn bộ chi phí thực hiện kiểm định xây dựng.',
+        bullets: [
+          'Thí nghiệm đối chứng thực hiện khi có quy định trong hợp đồng/chỉ dẫn kỹ thuật hoặc khi vật liệu, thiết bị lắp đặt có dấu hiệu không bảo đảm chất lượng.',
+          'Kiểm định xây dựng, thử nghiệm chịu lực thực hiện khi có nghi ngờ chất lượng, không đủ căn cứ nghiệm thu, xảy ra sự cố, phục vụ cải tạo nâng cấp hoặc bảo trì.',
+          'Trách nhiệm chi phí: Nhà thầu thiết kế, thi công, cung ứng phải trả chi phí kiểm định nếu kết quả chứng minh lỗi thuộc về mình; trường hợp không có lỗi tính vào tổng mức đầu tư (Khoản 4 Điều 8).'
+        ],
+        details: 'Trong giai đoạn khai thác sử dụng, chủ sở hữu/quản lý sử dụng chi trả chi phí kiểm định, trừ trường hợp chứng minh được lỗi của tổ chức/cá nhân liên quan (Khoản 5 Điều 8, Trang 9).'
+      },
+      {
+        id: 'c9',
+        topic: 'kiemdinh',
+        badge: 'Giám định xây dựng',
+        source: 'Điều 9 (Trang 9–10)',
+        title: 'Giám định xây dựng do cơ quan nhà nước chủ trì',
+        summary: 'Giám định xây dựng bao gồm cả kiểm định chất lượng và đánh giá sự tuân thủ pháp luật xây dựng.',
+        bullets: [
+          'Thẩm quyền chủ trì: UBND cấp tỉnh chủ trì trên địa bàn; Bộ quản lý chuyên ngành chủ trì khi Thủ tướng giao; Bộ Quốc phòng/Công an đối với công trình quốc phòng, an ninh.',
+          'Chi phí giám định gồm: công tác phí cơ quan giám định, thuê chuyên gia, thuê tổ chức kiểm định và chi phí cần thiết khác.',
+          'CĐT/Chủ sở hữu tạm chi trả; nếu kết luận giám định xác định lỗi thuộc tổ chức, cá nhân nào thì bên đó phải hoàn trả chi phí tương ứng và khắc phục.'
+        ],
+        details: 'Giám định nguyên nhân sự cố công trình xây dựng thực hiện theo thẩm quyền riêng tại Khoản 1 Điều 47 (Trang 60).'
+      },
+
+      // CHỦ ĐỀ 3: KHỞI CÔNG, CÔNG TRƯỜNG & VẬT TƯ
+      {
+        id: 'c10',
+        topic: 'khoidau_vattu',
+        badge: 'Khởi công & Công trường',
+        source: 'Điều 12, Điều 13, Phụ lục V (Trang 12–14, 89)',
+        title: 'Thông báo khởi công & Yêu cầu bắt buộc tại công trường',
+        summary: 'Phải gửi Thông báo khởi công (Phụ lục V) trước khi khởi công; công trường phải có biển báo đủ 4 thông tin và rào chắn/bảo vệ.',
+        bullets: [
+          'Trước khi khởi công, CĐT gửi Thông báo khởi công (mẫu Phụ lục V, có Mã định danh dự án/công trình) tới cơ quan quản lý nhà nước về xây dựng tại địa phương để cập nhật lên CSDL quốc gia.',
+          'Biển báo tại lối ra vào công trường bắt buộc hiển thị: (1) Tên, quy mô công trình; (2) Ngày khởi công, ngày hoàn thành; (3) Tên, địa chỉ, SĐT chủ đầu tư; (4) Bản vẽ phối cảnh (hoặc mặt cắt điển hình nếu theo tuyến).',
+          'Công trường phải có rào chắn ngăn xâm nhập trái phép. Ở vùng sâu, vùng xa có thể dùng biển cấm xâm nhập nhưng phải bố trí người bảo vệ, kiểm soát ra vào (Điểm a Khoản 2 Điều 13).'
+        ],
+        details: 'Vật tư, thiết bị chờ lắp đặt phải sắp xếp gọn gàng theo biện pháp thi công được duyệt; công trường phải bố trí đủ biển chỉ dẫn tổng mặt bằng, an toàn và PCCC (Điều 13, Trang 13).'
+      },
+      {
+        id: 'c11',
+        topic: 'khoidau_vattu',
+        badge: 'Nghiệm thu vật tư đầu vào',
+        source: 'Khoản 1–6 Điều 14 (Trang 14–15)',
+        title: 'Quy trình kiểm soát & Nghiệm thu vật liệu, thiết bị trước khi lắp đặt',
+        summary: 'Vật liệu, cấu kiện, thiết bị BẮT BUỘC phải được giám sát của CĐT nghiệm thu bằng biên bản trước khi đưa vào sử dụng.',
+        bullets: [
+          'Hàng hóa thị trường: Nhà cung ứng phải thí nghiệm kiểm tra chất lượng, nộp chứng chỉ/chứng nhận và hướng dẫn vận chuyển, lưu giữ, bảo quản.',
+          'Chế tạo theo thiết kế riêng: Nhà thầu chế tạo phải trình quy trình sản xuất/thí nghiệm trước để bên giao thầu chấp thuận và phối hợp kiểm soát chất lượng.',
+          'Nội dung Biên bản nghiệm thu vật liệu (Khoản 6 Điều 14): Phải ghi rõ tên, chủng loại, khối lượng, số sê-ri sản phẩm (nếu có) của từng lô; thời gian, địa điểm, thành phần ký và kết luận.'
+        ],
+        details: 'Việc nghiệm thu của bên giao thầu không làm giảm trách nhiệm của nhà cung ứng/chế tạo về chất lượng vật tư và tính trung thực của tài liệu cung cấp (Khoản 3 Điều 14, Trang 14–15).'
+      },
+      {
+        id: 'c12',
+        topic: 'khoidau_vattu',
+        badge: 'Hồ sơ chất lượng vật tư',
+        source: 'Khoản 7, 8 Điều 14 (Trang 15–16)',
+        title: '7 thành phần Hồ sơ quản lý chất lượng vật tư & Quy định thay đổi vật tư',
+        summary: 'Hồ sơ vật tư đầu vào gồm 7 nhóm tài liệu chuẩn; thay đổi xuất xứ/chủng loại phải được CĐT phê duyệt trước.',
+        bullets: [
+          '7 tài liệu bắt buộc: (1) Chứng nhận chất lượng nhà sản xuất (CQ); (2) Chứng từ xuất xứ (CO) khớp danh mục CĐT duyệt (nếu nhập khẩu); (3) Giấy chứng nhận/công bố hợp quy (nếu thuộc danh mục bắt buộc); (4) Tài liệu kỹ thuật liên quan; (5) Kết quả thí nghiệm/kiểm định trong quá trình thi công; (6) Biên bản nghiệm thu vật liệu; (7) Tài liệu khác theo hợp đồng.',
+          'Vật tư nhập khẩu phải ghi rõ trong hợp đồng: tên chủng loại, thông số kỹ thuật chính, nhà sản xuất, nơi sản xuất và chứng từ xuất xứ (Khoản 5 Điều 14).',
+          'Thay đổi chủng loại/xuất xứ: Phải đáp ứng thiết kế, tiêu chuẩn/quy chuẩn và được Chủ đầu tư chấp thuận, phê duyệt trước khi sử dụng (Khoản 8 Điều 14).'
+        ],
+        details: 'Nếu việc thay đổi vật liệu, thiết bị dẫn đến phải điều chỉnh dự án đầu tư xây dựng thì phải thực hiện thủ tục điều chỉnh dự án theo quy định của Chính phủ (Điểm b Khoản 8 Điều 14, Trang 16).'
+      },
+
+      // CHỦ ĐỀ 4: TRÁCH NHIỆM CHỦ THỂ, NHẬT KÝ & HOÀN CÔNG
+      {
+        id: 'c13',
+        topic: 'trachnhiem_hs',
+        badge: 'Nhà thầu thi công',
+        source: 'Khoản 1–7 Điều 15 (Trang 16–17)',
+        title: '4 hồ sơ Nhà thầu phải trình Chủ đầu tư chấp thuận trước khi thi công',
+        summary: 'Nhà thầu phải thông báo sơ đồ tổ chức hiện trường và trình duyệt 4 kế hoạch/biện pháp cốt lõi trước khi triển khai.',
+        bullets: [
+          'Thông báo hệ thống quản lý thi công: Sơ đồ tổ chức, trách nhiệm Chỉ huy trưởng/GĐ dự án, kỹ thuật thi công trực tiếp, quản lý chất lượng, an toàn, khối lượng, tiến độ và hồ sơ.',
+          '4 hồ sơ trình CĐT chấp thuận (Khoản 3 Điều 15): (a) Kế hoạch thí nghiệm, kiểm định, chạy thử, quan trắc, đo đạc; (b) Biện pháp kiểm soát chất lượng vật liệu & Biện pháp thi công kèm Biện pháp bảo đảm an toàn; (c) Tiến độ thi công; (d) Kế hoạch kiểm tra, nghiệm thu (ITP).',
+          'Nhân sự quản lý an toàn của nhà thầu bắt buộc phải được đào tạo chuyên ngành an toàn lao động hoặc chuyên ngành kỹ thuật xây dựng (Khoản 5 Điều 15).'
+        ],
+        details: 'Nhà thầu có thể lập riêng Biện pháp bảo đảm an toàn trong thi công xây dựng trình Chủ đầu tư chấp thuận trước khi tổ chức thi công (Điểm b Khoản 3 Điều 15, Trang 17).'
+      },
+      {
+        id: 'c14',
+        topic: 'trachnhiem_hs',
+        badge: 'Vận hành công trường',
+        source: 'Khoản 8–18 Điều 15 (Trang 18–19)',
+        title: 'Nguyên tắc khớp thời gian thực, chạy thử & Quyền dừng thi công',
+        summary: 'Hồ sơ chất lượng phải khớp thời gian thực tế tại công trường; bắt buộc dừng thi công ngay khi mất an toàn hoặc sai sót chất lượng.',
+        bullets: [
+          'Hồ sơ quản lý chất lượng của các công việc xây dựng phải phù hợp với thời gian thực hiện thực tế tại công trường (Khoản 8 Điều 15, Trang 18).',
+          'Dừng thi công bắt buộc: Khi phát hiện sai sót chất lượng, xảy ra sự cố hoặc nguy cơ mất an toàn lao động. Cán bộ an toàn có quyền tạm dừng công việc nguy hiểm và đình chỉ người lao động không dùng PPE (Khoản 9, 18 Điều 15).',
+          'Chạy thử trước nghiệm thu: Phải thực hiện trắc đạc, quan trắc theo thiết kế và chạy thử đơn động, chạy thử liên động theo kế hoạch trước khi đề nghị nghiệm thu (Khoản 10 Điều 15).',
+          'Hoàn trả mặt bằng, di chuyển máy móc, vật tư thừa ra khỏi công trường sau khi nghiệm thu (Khoản 16 Điều 15).'
+        ],
+        details: 'Nhà thầu phải lập và lưu trữ đầy đủ hồ sơ quản lý thi công đối với phần việc mình thực hiện, đồng thời báo cáo tiến độ, chất lượng, khối lượng, an toàn cho CĐT theo quy định (Khoản 15, 17 Điều 15, Trang 18).'
+      },
+      {
+        id: 'c15',
+        topic: 'trachnhiem_hs',
+        badge: 'Nhật ký thi công',
+        source: 'Khoản 13 Điều 15, Phụ lục IIa (Trang 18, 77)',
+        title: 'Quy định lập & ghi chép Nhật ký thi công xây dựng công trình',
+        summary: 'Ghi chép hàng ngày tình hình thời tiết, nhân lực, thiết bị, nghiệm thu và lưu kèm mọi văn bản xử lý kỹ thuật trên công trường.',
+        bullets: [
+          'Nhà thầu lập cho từng gói thầu hoặc toàn bộ công trình; nếu có thầu phụ thì thỏa thuận phân định rõ việc lập nhật ký phần việc thầu phụ.',
+          '4 nội dung chính hàng ngày: (1) Thời tiết, nhiệt độ, số lượng nhân công & thiết bị huy động, công việc thi công và nghiệm thu trong ngày; (2) Chi tiết sự cố, hư hỏng, tai nạn, phát sinh và cách khắc phục; (3) Kiến nghị của nhà thầu và giám sát; (4) Ý kiến giải quyết của các bên.',
+          'Lưu ý quan trọng: Các văn bản do CĐT và nhà thầu phát hành để giải quyết vấn đề kỹ thuật trên công trường phải được lưu giữ cùng với nhật ký thi công (Khoản 4 Phụ lục IIa, Trang 77).'
+        ],
+        details: 'Hình thức và nội dung nhật ký thi công được Chủ đầu tư và nhà thầu thống nhất trước khi bắt đầu thi công xây dựng (Khoản 2 Phụ lục IIa, Trang 77).'
+      },
+      {
+        id: 'c16',
+        topic: 'trachnhiem_hs',
+        badge: 'Bản vẽ hoàn công',
+        source: 'Khoản 13 Điều 15, Phụ lục IIb (Trang 18, 78–79)',
+        title: 'Cách lập Bản vẽ hoàn công & Phân biệt Mẫu dấu số 1 và Mẫu số 2',
+        summary: 'Trị số thực tế thay đổi ghi trong ngoặc đơn ( ); bộ phận che khuất phải đo đạc hoàn công trước khi chuyển bước; chọn đúng 1 trong 2 mẫu dấu.',
+        bullets: [
+          'Cách thể hiện: Nếu không vượt sai số cho phép thì photocopy bản vẽ thi công và đóng dấu xác nhận. Nếu kích thước/thông số thực tế thay đổi thì ghi trị số thực tế trong ngoặc đơn ( ) bên cạnh/bên dưới trị số thiết kế cũ (hoặc vẽ lại bản vẽ mới).',
+          'Bộ phận bị che khuất: Bắt buộc phải lập bản vẽ hoàn công hoặc đo đạc xác định kích thước, thông số thực tế trước khi tiến hành công việc tiếp theo (Điểm c Khoản 1 Phụ lục IIb, Trang 78).',
+          'Mẫu dấu số 1 (3 ô ký: Người lập – CHT/GĐDA – TVGS trưởng): Dùng cho hợp đồng thông thường không có thầu phụ, không phải EPC/chìa khóa trao tay.',
+          'Mẫu dấu số 2 (4 ô ký: Người lập – CHT thầu chính – CHT thầu phụ – TVGS trưởng): Bắt buộc dùng cho hợp đồng thầu chính – thầu phụ, hợp đồng EPC, hợp đồng chìa khóa trao tay.'
+        ],
+        details: 'Trường hợp liên danh thi công hoặc liên danh giám sát, từng thành viên trong liên danh phải tự lập và ký xác nhận bản vẽ hoàn công phần việc của mình, không được ủy quyền cho thành viên khác (Điểm d Khoản 1 Phụ lục IIb, Trang 78).'
+      },
+      {
+        id: 'c17',
+        topic: 'trachnhiem_hs',
+        badge: 'Biện pháp an toàn',
+        source: 'Phụ lục III (Trang 80–82)',
+        title: '11 nội dung bắt buộc của Biện pháp bảo đảm an toàn trong thi công',
+        summary: 'Lập cùng biện pháp thi công (hoặc lập riêng), bao quát vùng nguy hiểm, làm việc trên cao/mặt nước/dưới nước, PCCC và ứng phó khẩn cấp.',
+        bullets: [
+          'Nhận diện yếu tố nguy hiểm, yếu tố có hại và khoanh định vùng nguy hiểm trên công trường và khu vực lân cận.',
+          'Biện pháp an toàn cho từng thiết bị (giàn giáo, thiết bị nâng, máy đào, thi công cọc/ngầm...) và từng công việc đặc thù: làm việc trên cao, trên mặt nước, dưới nước, môi trường khí nén, thi công điện, chất nổ, phá dỡ (Điểm c Khoản 6 Phụ lục III, Trang 81).',
+          'Quản lý thiết bị có yêu cầu nghiêm ngặt về ATLĐ, trang bị PPE, tổ chức bộ phận y tế, bảo vệ môi trường, phòng cháy chữa cháy và phương án ứng phó tình huống khẩn cấp.'
+        ],
+        details: 'Biện pháp bảo đảm an toàn phải được bộ phận quản lý an toàn của nhà thầu thường xuyên rà soát và đề xuất điều chỉnh kịp thời cho phù hợp với thực tế thi công (Điểm a Khoản 18 Điều 15, Trang 19).'
+      },
+      {
+        id: 'c18',
+        topic: 'trachnhiem_hs',
+        badge: 'Chủ đầu tư & Người lao động',
+        source: 'Điều 16, Điều 17 (Trang 19–22)',
+        title: 'Trách nhiệm của Chủ đầu tư & Quyền từ chối của Người lao động',
+        summary: 'CĐT có quyền tạm dừng/đình chỉ thi công khi mất an toàn; người lao động có quyền từ chối làm việc nếu thiếu PPE hoặc không bảo đảm an toàn.',
+        bullets: [
+          'Chủ đầu tư (Điều 16): Bàn giao mặt bằng; phê duyệt tiến độ, biện pháp an toàn; xác nhận khối lượng nghiệm thu & phát sinh; kiểm tra sự phù hợp thi công với thiết kế; tạm dừng/đình chỉ thi công khi vi phạm chất lượng hoặc an toàn.',
+          'CĐT gửi thông báo quản lý an toàn (Khoản 4 Điều 51 Luật XD) tới Ban quản lý KCN/KKT hoặc cơ quan chuyên môn thuộc UBND cấp xã (Khoản 8 Điều 16, Trang 20).',
+          'Người lao động (Điều 17): Tuân thủ nội quy; báo cáo nguy cơ mất an toàn; có quyền từ chối thực hiện công việc nếu không bảo đảm ATLĐ hoặc không được cấp đủ PPE; chỉ làm việc có yêu cầu nghiêm ngặt khi đã được huấn luyện và cấp thẻ ATLĐ.'
+        ],
+        details: 'CĐT có trách nhiệm cập nhật các thay đổi thông tin công trình và các nhà thầu tham gia lên Cơ sở dữ liệu quốc gia về hoạt động xây dựng trong quá trình thi công (Khoản 17 Điều 16, Trang 21).'
+      },
+      {
+        id: 'c19',
+        topic: 'trachnhiem_hs',
+        badge: 'Khối lượng, Tiến độ & Giám sát',
+        source: 'Điều 18, 19, 20, 21, Phụ lục IV (Trang 22–26, 83–87)',
+        title: 'Quản lý khối lượng, tiến độ, Giám sát thi công & Giám sát tác giả',
+        summary: 'Nghiêm cấm khai khống khối lượng; TVGS phải lập báo cáo định kỳ (Phụ lục IVa) và báo cáo hoàn thành giám sát (Phụ lục IVb).',
+        bullets: [
+          'Khối lượng (Điều 18): Xác nhận giữa giám sát CĐT và nhà thầu; khối lượng phát sinh ngoài thiết kế/hợp đồng phải được CĐT hoặc người quyết định đầu tư chấp thuận làm cơ sở thanh quyết toán. Nghiêm cấm khai khống, thông đồng.',
+          'Tiến độ (Điều 19): Công trình quy mô lớn, kéo dài phải lập tiến độ theo tháng, quý, năm; điều chỉnh tiến độ giai đoạn không được làm ảnh hưởng tiến độ tổng thể.',
+          'Giám sát thi công (Điều 20): Với dự án dùng vốn đầu tư công/ngân sách, tổ chức giám sát phải độc lập với nhà thầu thi công, cung ứng và không được tham gia kiểm định công trình do mình giám sát (Khoản 5 Điều 20).',
+          'Giám sát tác giả (Điều 21): Nhà thầu thiết kế giải thích thiết kế, xử lý bất hợp lý hiện trường và lập báo cáo đánh giá giám sát tác giả khi hoàn thành.'
+        ],
+        details: 'Tổ chức giám sát lập báo cáo định kỳ/giai đoạn theo Phụ lục IVa (Trang 84) và báo cáo hoàn thành công tác giám sát theo Phụ lục IVb (Trang 86).'
+      },
+
+      // CHỦ ĐỀ 5: NGHIỆM THU, KIỂM TRA NHÀ NƯỚC & BÀN GIAO
+      {
+        id: 'c20',
+        topic: 'nghiemthu_bangiao',
+        badge: 'Nghiệm thu công việc',
+        source: 'Điều 22 (Trang 26–28)',
+        title: 'Thời hạn 24 giờ nghiệm thu công việc & Thành phần ký biên bản',
+        summary: 'Giám sát thi công phải nghiệm thu trong vòng KHÔNG QUÁ 24 GIỜ từ khi nhận đề nghị của nhà thầu; từ chối phải nêu lý do bằng văn bản.',
+        bullets: [
+          'Căn cứ nghiệm thu: Thiết kế bản vẽ thi công, chỉ dẫn kỹ thuật, quy chuẩn/tiêu chuẩn, kết quả kiểm tra/thí nghiệm vật liệu thiết bị và kết quả quan trắc.',
+          'Mốc thời gian vàng: Người giám sát phải thực hiện nghiệm thu trong không quá 24 giờ kể từ khi nhận đề nghị; nếu không đồng ý phải thông báo lý do bằng văn bản (Khoản 3 Điều 22, Trang 26).',
+          'Biên bản có thể lập cho từng công việc hoặc lập chung cho nhiều công việc của một hạng mục theo trình tự thi công.',
+          'Thành phần ký: Giám sát CĐT + Kỹ thuật thi công trực tiếp của nhà thầu chính + Kỹ thuật thi công trực tiếp của nhà thầu phụ (nếu có). Với liên danh, từng thành viên ký phần việc của mình.'
+        ],
+        details: 'Trường hợp hợp đồng EPC hoặc chìa khóa trao tay, thành phần ký biên bản nghiệm thu công việc thực hiện theo Khoản 6 và Khoản 7 Điều 22 (Trang 27–28).'
+      },
+      {
+        id: 'c21',
+        topic: 'nghiemthu_bangiao',
+        badge: 'Nghiệm thu giai đoạn & hoàn thành',
+        source: 'Điều 23, Điều 24 (Trang 28–30)',
+        title: 'Nghiệm thu giai đoạn, Hoàn thành, Từng phần & Nghiệm thu có điều kiện',
+        summary: 'Cho phép nghiệm thu một phần công trình để khai thác trước, hoặc nghiệm thu có điều kiện nếu tồn tại nhỏ không ảnh hưởng an toàn/công năng.',
+        bullets: [
+          'Nghiệm thu giai đoạn/bộ phận (Điều 23): Do CĐT và nhà thầu tự thỏa thuận thời điểm, trình tự khi kết thúc giai đoạn thi công hoặc gói thầu; thành phần chính gồm Giám sát trưởng và các bên thỏa thuận.',
+          '4 điều kiện nghiệm thu hoàn thành (Khoản 1 Điều 24): (a) Thi công đủ theo thiết kế duyệt; (b) Đã nghiệm thu đủ công việc, bộ phận, giai đoạn; (c) Kết quả thí nghiệm, quan trắc, kiểm định, chạy thử đạt thiết kế; (d) Tuân thủ pháp luật về PCCC & CNCH, bảo vệ môi trường và chuyên ngành.',
+          'Nghiệm thu từng phần (Khoản 2 Điều 24): Đưa phần đã hoàn thành vào khai thác trước, bảo đảm thi công phần còn lại an toàn, không ảnh hưởng phần đã khai thác.',
+          'Nghiệm thu có điều kiện (Khoản 3 Điều 24): Áp dụng khi cơ bản hoàn thành nhưng còn tồn tại không ảnh hưởng khả năng chịu lực, tuổi thọ, công năng; biên bản phải ghi rõ thời hạn khắc phục.'
+        ],
+        details: 'Biên bản nghiệm thu hoàn thành bắt buộc có đánh giá chi tiết về PCCC (khoảng cách PCCC, đường bãi đỗ xe chữa cháy, thoát nạn, bậc chịu lửa, chống khói...) và ghi rõ thời điểm tính bảo hành, thời gian bảo hành (Khoản 5 Điều 24, Trang 29–30).'
+      },
+      {
+        id: 'c22',
+        topic: 'nghiemthu_bangiao',
+        badge: 'Kiểm tra công tác nghiệm thu',
+        source: 'Điều 25, Điều 26, Phụ lục IX (Trang 31–34, 97)',
+        title: 'Đối tượng & Thẩm quyền kiểm tra công tác nghiệm thu của Nhà nước',
+        summary: 'Áp dụng cho công trình quan trọng quốc gia, quy mô lớn kỹ thuật phức tạp (Phụ lục IX) và công trình ảnh hưởng lớn đến an toàn, lợi ích cộng đồng.',
+        bullets: [
+          'Hội đồng kiểm tra nhà nước kiểm tra các công trình tại Phụ lục IX: Cảng hàng không >= 25 triệu khách/năm; Đường sắt tốc độ cao; Cầu nhịp >= 350m; Cảng biển tàu >= 100.000 DWT; Nhà máy điện hạt nhân, thủy điện, nhiệt điện >= 1.000 MW (Trang 97).',
+          'Cơ quan chuyên môn thuộc Bộ quản lý chuyên ngành (Bộ Xây dựng, Bộ Công Thương, Bộ Nông nghiệp & Môi trường): Kiểm tra công trình do Thủ tướng giao, công trình cấp đặc biệt thuộc chuyên ngành, công trình trên địa bàn >= 2 tỉnh, công trình do Bộ quyết định đầu tư (Điều 26).',
+          'Cơ quan chuyên môn thuộc UBND cấp tỉnh: Kiểm tra các công trình thuộc đối tượng kiểm tra còn lại trên địa bàn quản lý.'
+        ],
+        details: 'Dự án có nhiều công trình cấp khác nhau thì thẩm quyền kiểm tra xác định theo công trình chính có cấp cao nhất của dự án (Khoản 3 Điều 26, Trang 33).'
+      },
+      {
+        id: 'c23',
+        topic: 'nghiemthu_bangiao',
+        badge: 'Trình tự kiểm tra nghiệm thu',
+        source: 'Điều 27, Phụ lục VI, VIII (Trang 34–35, 90–91, 95–96)',
+        title: 'Giới hạn số lần kiểm tra & Thời hạn ra thông báo chấp thuận nghiệm thu',
+        summary: 'Kiểm tra trong thi công tối đa 03 lần (cấp đặc biệt, cấp I) hoặc 02 lần (cấp khác); thời hạn ra thông báo hoàn thành là 16 hoặc 12 ngày làm việc.',
+        bullets: [
+          'Cơ quan chuyên môn về xây dựng KHÔNG kiểm tra phần dây chuyền và thiết bị công nghệ theo thiết kế công nghệ (Khoản 2 Điều 27, Trang 34).',
+          'Trong quá trình thi công: Kiểm tra không quá 03 lần (cấp đặc biệt, cấp I) và không quá 02 lần (cấp còn lại), trừ khi có sự cố hoặc nghiệm thu từng phần/có điều kiện. Ra thông báo kết quả trong <= 10 ngày làm việc.',
+          'Khi hoàn thành: CĐT gửi Báo cáo hoàn thành (Phụ lục VI). Cơ quan chuyên môn ra Thông báo kết quả (Phụ lục VIII) trong <= 16 ngày làm việc (cấp I, đặc biệt) và <= 12 ngày làm việc (cấp còn lại).'
+        ],
+        details: 'Việc kiểm tra của cơ quan nhà nước không thay thế và không làm giảm trách nhiệm của Chủ đầu tư và các nhà thầu tham gia xây dựng công trình (Điểm d Khoản 4 Điều 25, Trang 32).'
+      },
+      {
+        id: 'c24',
+        topic: 'nghiemthu_bangiao',
+        badge: 'Hồ sơ hoàn thành & Bàn giao',
+        source: 'Điều 28, 29, 30, 31, Phụ lục VII, X (Trang 35–40, 92–94, 98)',
+        title: 'Hồ sơ hoàn thành (Phụ lục VII), Điều kiện đưa vào sử dụng & Bàn giao',
+        summary: 'Lập hồ sơ hoàn thành bằng tiếng Việt (3 nhóm tại Phụ lục VII) và 01 bộ hồ sơ phục vụ quản lý sử dụng (Phụ lục X) khi bàn giao.',
+        bullets: [
+          'Hồ sơ hoàn thành (Điều 28 & Phụ lục VII): Lập bằng tiếng Việt (có thể thỏa thuận thêm tiếng nước ngoài), lưu bản gốc (hoặc bản chính/sao hợp pháp) kèm bản sao điện tử.',
+          'Điều kiện đưa công trình vào khai thác (Điều 29): Đã nghiệm thu theo Điều 24; có văn bản chấp thuận kiểm tra nghiệm thu (nếu thuộc diện kiểm tra); có giấy phép/đăng ký môi trường (nếu thuộc diện phải có).',
+          'Bàn giao công trình (Điều 30): Nhà thầu nộp CĐT bản vẽ hoàn công, quy trình vận hành, quy trình bảo trì, danh mục vật tư dự trữ thay thế. CĐT lập 01 bộ hồ sơ quản lý sử dụng (Phụ lục X) giao cho đơn vị quản lý sử dụng.',
+          'Bàn giao công trình trong khu đô thị (Điều 31): Phải kết nối đồng bộ hạ tầng kỹ thuật; nếu bên tiếp nhận chậm nhận bàn giao dù đã đủ điều kiện thì phải hoàn trả chi phí quản lý, vận hành, bảo trì cho CĐT.'
+        ],
+        details: 'Trường hợp công trình thiết yếu phục vụ cộng đồng đã đưa vào sử dụng nhưng chưa bàn giao được cho đơn vị quản lý sử dụng thì Chủ đầu tư có trách nhiệm tổ chức quản lý, vận hành và bảo trì (Khoản 7 Điều 30, Trang 38).'
+      },
+
+      // CHỦ ĐỀ 6: BẢO HÀNH, BẢO TRÌ & AN TOÀN KHAI THÁC
+      {
+        id: 'c25',
+        topic: 'baohanh_baotri',
+        badge: 'Bảo hành công trình',
+        source: 'Điều 32, Điều 33 (Trang 40–43)',
+        title: 'Thời hạn bảo hành (12–24 tháng) & Mức tiền bảo hành tối thiểu (3%–5%)',
+        summary: 'Với vốn đầu tư công/ngân sách: Cấp đặc biệt và cấp I bảo hành >= 24 tháng (tiền bảo hành 3%); cấp còn lại >= 12 tháng (tiền bảo hành 5%).',
+        bullets: [
+          'Thời hạn bảo hành tối thiểu (vốn đầu tư công/ngân sách): Không ít hơn 24 tháng (cấp đặc biệt, cấp I) và không ít hơn 12 tháng (cấp còn lại), tính từ ngày CĐT nghiệm thu.',
+          'Mức tiền bảo hành tối thiểu (vốn đầu tư công/ngân sách): 3% giá trị hợp đồng (cấp đặc biệt, cấp I) và 5% giá trị hợp đồng (cấp còn lại), bằng tiền hoặc thư bảo lãnh ngân hàng.',
+          'Thiết bị công trình/công nghệ: Bảo hành theo hợp đồng nhưng không ngắn hơn thời hạn của nhà sản xuất, tính từ khi nghiệm thu hoàn thành lắp đặt, vận hành.',
+          'Nếu hư hỏng do lỗi nhà thầu mà nhà thầu không sửa chữa, CĐT được dùng tiền bảo hành để thuê đơn vị khác thực hiện. Hết hạn bảo hành, CĐT xác nhận văn bản và hoàn trả tiền/giải tỏa bảo lãnh.'
+        ],
+        details: 'Hạng mục từng có khiếm khuyết chất lượng hoặc sự cố trong thi công đã được khắc phục có thể thỏa thuận kéo dài thời hạn bảo hành riêng trước khi nghiệm thu (Khoản 4 Điều 32, Trang 41).'
+      },
+      {
+        id: 'c26',
+        topic: 'baohanh_baotri',
+        badge: 'Quy trình & Kế hoạch bảo trì',
+        source: 'Điều 34, Điều 35 (Trang 43–45)',
+        title: 'Lập, phê duyệt Quy trình bảo trì & Kế hoạch bảo trì hằng năm',
+        summary: 'Nhà thầu thiết kế lập quy trình bảo trì công trình; nhà thầu thiết bị lập quy trình bảo trì thiết bị; chủ sở hữu lập kế hoạch bảo trì hằng năm.',
+        bullets: [
+          'Trách nhiệm lập: Nhà thầu thiết kế lập quy trình bảo trì công trình cùng bước thiết kế triển khai sau TKCS và cập nhật trước khi nghiệm thu; nhà thầu cung cấp thiết bị giao quy trình bảo trì thiết bị trước khi lắp đặt.',
+          'Miễn lập quy trình bảo trì riêng đối với: Công trình cấp III trở xuống, nhà ở riêng lẻ và công trình tạm (nhưng vẫn phải thực hiện bảo trì theo quy định).',
+          'Kế hoạch bảo trì hằng năm (Điều 35): Chủ sở hữu/quản lý sử dụng lập hằng năm gồm: tên công việc, thời gian, phương thức và chi phí thực hiện.'
+        ],
+        details: 'Công trình đã đưa vào sử dụng nhưng chưa có quy trình bảo trì thì chủ sở hữu/quản lý sử dụng phải tổ chức lập và phê duyệt (có thể kiểm định chất lượng để xác định thời gian sử dụng còn lại) (Khoản 3 Điều 34, Trang 44).'
+      },
+      {
+        id: 'c27',
+        topic: 'baohanh_baotri',
+        badge: 'Thực hiện & Chi phí bảo trì',
+        source: 'Điều 36, 37, 38, 39 (Trang 46–50)',
+        title: 'Thực hiện bảo trì, Bảo hành công việc sửa chữa & Chi phí bảo trì',
+        summary: 'Bảo trì gồm kiểm tra, bảo dưỡng, sửa chữa định kỳ/đột xuất, quan trắc, kiểm định và đánh giá an toàn; công việc sửa chữa phải được bảo hành.',
+        bullets: [
+          'Công việc sửa chữa trong bảo trì phải được bảo hành: Không ít hơn 06 tháng (công trình cấp II trở xuống) và không ít hơn 12 tháng (cấp I trở lên); mức tiền bảo hành >= 5% giá trị hợp đồng (Khoản 5 Điều 38, Trang 48).',
+          'Quan trắc phục vụ bảo trì (Điều 37): Bắt buộc khi công trình lún, nghiêng, nứt bất thường có nguy cơ sập đổ hoặc thuộc danh mục chuyên ngành phải quan trắc.',
+          'Hồ sơ bảo trì (Điều 38): Lưu trữ suốt quá trình khai thác, gồm quy trình bảo trì, bản vẽ hoàn công, lý lịch thiết bị, kế hoạch và kết quả kiểm tra/bảo dưỡng/sửa chữa/quan trắc/đánh giá an toàn.',
+          'Chi phí bảo trì (Điều 39): Xác định bằng dự toán gồm chi phí bảo dưỡng, sửa chữa định kỳ/đột xuất và các công việc kiểm tra, quan trắc, kiểm định, đánh giá an toàn.'
+        ],
+        details: 'Khi số liệu quan trắc vượt giá trị giới hạn thiết kế cho phép, chủ sở hữu/quản lý sử dụng phải tổ chức đánh giá nguyên nhân, kiểm định (nếu cần) và khắc phục kịp thời (Điểm c Khoản 2 Điều 37, Trang 47).'
+      },
+      {
+        id: 'c28',
+        topic: 'baohanh_baotri',
+        badge: 'Đánh giá an toàn & Nguy hiểm',
+        source: 'Điều 40, 41, 42 (Trang 50–53)',
+        title: 'Đánh giá an toàn công trình & Xử lý công trình có dấu hiệu nguy hiểm',
+        summary: 'Kiểm tra khả năng làm việc của kết cấu chịu lực chính; khoanh vùng, ngừng sử dụng và di dời khẩn cấp khi công trình có nguy cơ sập đổ.',
+        bullets: [
+          'Đánh giá an toàn công trình (Điều 40–41): Đánh giá định kỳ khả năng chịu lực chính theo tiêu chuẩn hiện hành. Nếu mất hồ sơ hoàn công/thiết kế, chủ sở hữu phải thuê khảo sát lập hồ sơ hiện trạng trước khi đánh giá.',
+          'Xử lý công trình nguy hiểm (Điều 42): Chủ sở hữu phải kiểm tra hiện trạng, kiểm định (nếu cần), thực hiện biện pháp khẩn cấp (hạn chế/ngừng sử dụng, khoanh vùng, di dời người và tài sản) và báo ngay chính quyền địa phương.',
+          'Mọi công dân đều có quyền thông báo cho chủ sở hữu hoặc cơ quan nhà nước khi phát hiện công trình có dấu hiệu nguy hiểm để xử lý kịp thời (Khoản 4 Điều 42).'
+        ],
+        details: 'UBND cấp tỉnh có trách nhiệm rà soát danh mục công trình phải đánh giá an toàn trên địa bàn và trực tiếp tổ chức đánh giá nếu chưa xác định được chủ sở hữu (Khoản 3 Điều 41, Trang 51).'
+      },
+      {
+        id: 'c29',
+        topic: 'baohanh_baotri',
+        badge: 'Hết hạn sử dụng & Phá dỡ',
+        source: 'Điều 43, Điều 44, Phụ lục XI (Trang 53–57, 99–101)',
+        title: 'Xử lý công trình hết thời hạn sử dụng & Trình tự phá dỡ công trình',
+        summary: 'Báo cáo trước tối thiểu 12 tháng khi công trình ảnh hưởng lớn cộng đồng sắp hết hạn; muốn dùng tiếp phải kiểm định, gia cố và xin ý kiến cơ quan thẩm quyền.',
+        bullets: [
+          'Công trình ảnh hưởng lớn đến cộng đồng: Tối thiểu 12 tháng trước khi hết hạn sử dụng theo thiết kế, chủ sở hữu phải báo cáo cơ quan có thẩm quyền để công bố công khai (Khoản 2, 3 Điều 43).',
+          'Kéo dài thời hạn sử dụng (trừ nhà ở riêng lẻ): Phải kiểm định chất lượng, gia cố/sửa chữa và gửi báo cáo (Phụ lục XIa). Cơ quan thẩm quyền cho ý kiến (Phụ lục XIb) trong 10 ngày làm việc.',
+          'Trình tự phá dỡ công trình (Điều 44): (1) Lập phương án/giải pháp phá dỡ; (2) Thẩm tra, phê duyệt thiết kế phá dỡ (với công trình ảnh hưởng lớn cộng đồng); (3) Lập biện pháp thi công & an toàn, tổ chức phá dỡ; (4) Giám sát, nghiệm thu phá dỡ.'
+        ],
+        details: 'Với công trình phá dỡ khẩn cấp, người được giao quản lý thực hiện phá dỡ khẩn cấp được tự quyết định toàn bộ công việc bảo đảm tiến độ, an toàn, môi trường và chịu trách nhiệm về quyết định của mình (Khoản 4 Điều 44, Trang 57).'
+      },
+
+      // CHỦ ĐỀ 7: SỰ CỐ CÔNG TRÌNH & HIỆU LỰC
+      {
+        id: 'c30',
+        topic: 'suco_hieuluc',
+        badge: 'Báo cáo sự cố 24h',
+        source: 'Điều 45, Điều 46, Điều 48 (Trang 57–60, 61)',
+        title: 'Quy trình báo cáo trong 24 giờ & Giải quyết sự cố công trình xây dựng',
+        summary: 'Báo ngay bằng cách nhanh nhất cho UBND cấp xã, bảo vệ hiện trường và gửi báo cáo văn bản tới UBND cấp tỉnh trong vòng 24 giờ.',
+        bullets: [
+          'Bước 1 (Ngay lập tức): CĐT (hoặc chủ sở hữu nếu đang khai thác) cứu hộ, bảo đảm an toàn, bảo vệ hiện trường và báo nhanh nhất cho UBND cấp xã nơi xảy ra sự cố.',
+          'Bước 2 (Trong vòng 24 giờ): CĐT gửi báo cáo văn bản tới UBND cấp tỉnh; nếu có thiệt hại về người phải báo cáo cả Bộ Xây dựng và cơ quan có thẩm quyền khác (Khoản 2 Điều 45).',
+          'Trước khi phá dỡ, thu dọn hiện trường sự cố: Các bên bắt buộc phải chụp ảnh, quay phim, thu thập chứng cứ, ghi chép tư liệu phục vụ giám định nguyên nhân (Điểm b Khoản 3 Điều 46, Trang 59).',
+          'Hồ sơ sự cố (Điều 48): Gồm biên bản kiểm tra hiện trường, tài liệu thiết kế/thi công liên quan, hồ sơ giám định nguyên nhân và tài liệu giải quyết sự cố.'
+        ],
+        details: 'Tổ chức, cá nhân gây ra sự cố có trách nhiệm bồi thường thiệt hại và chi trả toàn bộ chi phí khắc phục sự cố (Khoản 6 Điều 46, Trang 59).'
+      },
+      {
+        id: 'c31',
+        topic: 'suco_hieuluc',
+        badge: 'Giám định sự cố & Sự cố máy',
+        source: 'Điều 47, Điều 49, Điều 50 (Trang 60–63)',
+        title: 'Giám định nguyên nhân sự cố & Xử lý sự cố do máy, thiết bị thi công',
+        summary: 'Thành lập Tổ điều tra sự cố; riêng sự cố máy/thiết bị làm chết người hoặc bị thương nặng >= 2 người xử lý theo pháp luật ATVSLĐ.',
+        bullets: [
+          'Giám định nguyên nhân sự cố (Điều 47): Bộ quản lý chuyên ngành chủ trì với công trình do Bộ quản lý, quy mô lớn kỹ thuật phức tạp hoặc Thủ tướng giao; UBND cấp tỉnh chủ trì các công trình còn lại trên địa bàn.',
+          'Chi phí giám định sự cố: CĐT/chủ sở hữu tạm ứng chi trả; sau khi có kết luận phân định trách nhiệm, bên gây ra sự cố phải hoàn trả toàn bộ chi phí này (Khoản 4 Điều 47).',
+          'Sự cố do máy, thiết bị thi công (Điều 49–50): Báo ngay cho cơ quan chuyên môn về xây dựng (Ban quản lý KCN/KKT hoặc cơ quan thuộc UBND cấp xã). Nếu máy/thiết bị sập đổ ra ngoài phạm vi công trường, cơ quan chuyên môn trực tiếp kiểm tra hiện trường và báo ngay UBND cấp tỉnh (Khoản 7 Điều 50).',
+          'Trước khi thi công lại sau sự cố máy/thiết bị: Nhà thầu phải rà soát, điều chỉnh biện pháp bảo đảm an toàn trình CĐT chấp thuận lại (Khoản 5 Điều 50, Trang 62).'
+        ],
+        details: 'Trường hợp sự cố do máy, thiết bị gây chết người hoặc làm bị thương nặng từ 02 người trở lên thì việc khai báo, điều tra, giải quyết thực hiện theo pháp luật về an toàn, vệ sinh lao động (Điểm a Khoản 2 Điều 49, Trang 62).'
+      },
+      {
+        id: 'c32',
+        topic: 'suco_hieuluc',
+        badge: 'Điều khoản chuyển tiếp',
+        source: 'Điều 51, Điều 53, Điều 54 (Trang 63–68)',
+        title: 'Trách nhiệm thi hành & 5 quy tắc chuyển tiếp từ ngày 01/7/2026',
+        summary: 'Dự án đã quyết định đầu tư trước 01/7/2026 giữ nguyên loại và cấp công trình; công trình không còn thuộc diện kiểm tra nghiệm thu thì dừng kiểm tra.',
+        bullets: [
+          'Loại và cấp công trình: Dự án đã được quyết định đầu tư trước ngày 01/7/2026 thì loại, cấp công trình tiếp tục xác định theo pháp luật tại thời điểm quyết định đầu tư (Khoản 1 Điều 53).',
+          'Hồ sơ thủ tục hành chính đã tiếp nhận trước 01/7/2026: Tiếp tục giải quyết theo quy định tại thời điểm tiếp nhận hồ sơ (Khoản 2 Điều 53).',
+          'Công trình khởi công trước 01/7/2026 thuộc diện kiểm tra nghiệm thu theo NĐ 06/2021 nhưng không thuộc diện kiểm tra theo NĐ 207/2026: Không tiếp tục thực hiện kiểm tra công tác nghiệm thu; CĐT tự chịu trách nhiệm tổ chức nghiệm thu (Khoản 3 Điều 53).',
+          'Công trình đã được cơ quan chuyên môn thuộc Bộ hoặc Hội đồng kiểm tra nhà nước kiểm tra trước 01/7/2026: Cơ quan đó tiếp tục kiểm tra đến khi hoàn thành (Khoản 4, 5 Điều 53).'
+        ],
+        details: 'Bộ Xây dựng chủ trì, phối hợp với các bộ, ngành liên quan hướng dẫn và tổ chức thực hiện Nghị định 207/2026/NĐ-CP; định kỳ trước ngày 15/12 hằng năm các bộ và UBND cấp tỉnh báo cáo Bộ Xây dựng về tình hình chất lượng và an toàn thi công (Khoản 7 Điều 51, Trang 66).'
+      }
+    ];
+
+    // TRẠNG THÁI ỨNG DỤNG
+    let activeTopic = 'all';
+    let searchQuery = '';
+    let onlyUnlearned = false;
+    let learnedIds = new Set(JSON.parse(localStorage.getItem('nd207_learned_v3') || '[]'));
+    let currentDetailCardId = null;
+
+    // THAM CHIẾU DOM
+    const topicNavEl = document.getElementById('topicNav');
+    const cardsGridEl = document.getElementById('cardsGrid');
+    const emptyStateEl = document.getElementById('emptyState');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchStatusBar = document.getElementById('searchStatusBar');
+    const searchStatusText = document.getElementById('searchStatusText');
+    const currentTopicBadge = document.getElementById('currentTopicBadge');
+    const currentTopicTitle = document.getElementById('currentTopicTitle');
+    const currentTopicDesc = document.getElementById('currentTopicDesc');
+    const progressTextEl = document.getElementById('progressText');
+    const progressBarEl = document.getElementById('progressBar');
+    const filterLearnedBtn = document.getElementById('filterLearnedBtn');
+
+    // HÀM TIỆN ÍCH
+    function saveLearned() {
+      localStorage.setItem('nd207_learned_v3', JSON.stringify([...learnedIds]));
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = CARDS.length;
+      const done = learnedIds.size;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressTextEl.textContent = `${done}/${total} thẻ (${pct}%)`;
+      progressBarEl.style.width = `${pct}%`;
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightText(text, query) {
+      if (!query.trim()) return text;
+      const regex = new RegExp(`(${escapeRegExp(query.trim())})`, 'gi');
+      return text.replace(regex, '<mark>$1</mark>');
+    }
+
+    function getTopicName(topicId) {
+      const t = TOPICS.find(x => x.id === topicId);
+      return t ? t.name : '';
+    }
+
+    // HIỂN THỊ MENU ĐIỀU HƯỚNG 7 CHỦ ĐỀ
+    function renderNav() {
+      topicNavEl.innerHTML = TOPICS.map(t => {
+        const count = t.id === 'all' ? CARDS.length : CARDS.filter(c => c.topic === t.id).length;
+        const isActive = activeTopic === t.id;
+        return `
+          <button
+            data-topic="${t.id}"
+            class="topic-btn w-full text-left px-3 py-2.5 rounded-lg flex items-center justify-between gap-2 transition cursor-pointer ${
+              isActive
+                ? 'bg-berry text-white font-bold shadow-xs'
+                : 'bg-ivory/80 text-ink hover:bg-white font-medium border border-mauve/80'
+            }"
+          >
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono uppercase tracking-wider ${isActive ? 'text-blush' : 'text-berry font-semibold'}">${t.code}</div>
+              <div class="text-xs sm:text-[13px] truncate">${t.name.replace(/\s*\(\d+\s*thẻ\)/, '')}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 ${
+              isActive ? 'bg-ivory text-ink' : 'bg-blush text-ink border border-mauve'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTopic = btn.dataset.topic;
+          renderNav();
+          renderCards();
+          closeMobileSidebar();
+        });
+      });
+    }
+
+    // HIỂN THỊ CÁC THẺ KIẾN THỨC
+    function renderCards() {
+      const topicObj = TOPICS.find(t => t.id === activeTopic) || TOPICS[0];
+      currentTopicBadge.textContent = topicObj.code;
+      currentTopicTitle.textContent = topicObj.name;
+      currentTopicDesc.textContent = topicObj.desc;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = CARDS.filter(c => {
+        if (activeTopic !== 'all' && c.topic !== activeTopic) return false;
+        if (onlyUnlearned && learnedIds.has(c.id)) return false;
+        if (!q) return true;
+        const haystack = [c.title, c.summary, c.source, c.badge, c.details, ...c.bullets].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (q || onlyUnlearned) {
+        searchStatusBar.classList.remove('hidden');
+        const parts = [];
+        if (q) parts.push(`từ khóa "${searchQuery.trim()}"`);
+        if (onlyUnlearned) parts.push('chế độ chỉ hiện thẻ chưa học');
+        searchStatusText.textContent = `Tìm thấy ${filtered.length} thẻ phù hợp (${parts.join(', ')}).`;
+      } else {
+        searchStatusBar.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        cardsGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      cardsGridEl.innerHTML = filtered.map(c => {
+        const isLearned = learnedIds.has(c.id);
+        return `
+          <article class="card-hover bg-white/95 rounded-xl border ${isLearned ? 'border-berry ring-1 ring-berry/30' : 'border-mauve'} p-4 sm:p-5 flex flex-col justify-between shadow-2xs">
+            <div>
+              <!-- Nhãn chuyên mục & Trích dẫn nguồn -->
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blush text-ink border border-mauve">
+                  ${highlightText(c.badge, searchQuery)}
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-ivory text-berry border border-mauve shrink-0">
+                  <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                  ${highlightText(c.source, searchQuery)}
+                </span>
+              </div>
+
+              <!-- Tiêu đề thẻ -->
+              <h2 class="text-base font-bold text-ink leading-snug mb-2">
+                ${highlightText(c.title, searchQuery)}
+              </h2>
+
+              <!-- Hộp tóm tắt nổi bật (#FFD6DC) -->
+              <div class="p-2.5 rounded-lg bg-blush/60 border-l-4 border-l-berry text-xs sm:text-[13px] text-ink font-medium mb-3">
+                ${highlightText(c.summary, searchQuery)}
+              </div>
+
+              <!-- Các ý chính ngắn gọn -->
+              <ul class="space-y-1.5 text-xs sm:text-[13px] text-inkMuted mb-4">
+                ${c.bullets.map(b => `
+                  <li class="flex items-start gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-berry mt-1.5 shrink-0"></span>
+                    <span>${highlightText(b, searchQuery)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Chân thẻ thao tác -->
+            <div class="pt-3 border-t border-mauve/70 flex items-center justify-between gap-2">
+              <button
+                data-id="${c.id}"
+                class="toggle-learn-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  isLearned
+                    ? 'bg-berry text-white shadow-2xs'
+                    : 'bg-ivory text-inkMuted border border-mauve hover:bg-blush hover:text-ink'
+                }"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+                ${isLearned ? 'Đã nắm vững' : 'Đánh dấu đã học'}
+              </button>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  data-id="${c.id}"
+                  class="ask-card-gemini-btn px-2.5 py-1.5 rounded-lg text-xs font-bold text-ink bg-blush hover:bg-mauve border border-mauve transition cursor-pointer"
+                  title="Hỏi AI Gemini về thẻ này"
+                >
+                  Hỏi AI
+                </button>
+                <button
+                  data-id="${c.id}"
+                  class="open-detail-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-berry hover:bg-berryDark text-white transition cursor-pointer"
+                >
+                  Chi tiết
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Gắn sự kiện cho các nút trên thẻ
+      document.querySelectorAll('.toggle-learn-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          if (learnedIds.has(id)) learnedIds.delete(id);
+          else learnedIds.add(id);
+          saveLearned();
+          renderCards();
+        });
+      });
+
+      document.querySelectorAll('.open-detail-btn').forEach(btn => {
+        btn.addEventListener('click', () => openDetailModal(btn.dataset.id));
+      });
+
+      document.querySelectorAll('.ask-card-gemini-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = CARDS.find(x => x.id === btn.dataset.id);
+          openGeminiModal();
+          if (card) {
+            const promptText = `Giải thích chi tiết quy định tại ${card.source} về "${card.title}" trong Nghị định 207/2026/NĐ-CP.`;
+            handleUserPrompt(promptText);
+          }
+        });
+      });
+    }
+
+    // LOGIC MODAL CHI TIẾT THẺ
+    const detailModalEl = document.getElementById('detailModal');
+    const modalTopicTag = document.getElementById('modalTopicTag');
+    const modalSourceTag = document.getElementById('modalSourceTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalToggleLearnedBtn = document.getElementById('modalToggleLearnedBtn');
+
+    function openDetailModal(cardId) {
+      const card = CARDS.find(c => c.id === cardId);
+      if (!card) return;
+      currentDetailCardId = cardId;
+
+      modalTopicTag.textContent = getTopicName(card.topic);
+      modalSourceTag.textContent = `Nguồn: ${card.source}`;
+      modalTitle.textContent = card.title;
+
+      modalBody.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-blush/65 border border-mauve text-ink font-semibold">
+          ${card.summary}
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-berry mb-2">Nội dung trọng tâm theo Nghị định</h4>
+          <ul class="space-y-2 text-ink">
+            ${card.bullets.map(b => `
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-berry mt-1.5 shrink-0"></span>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white border border-mauve">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-berry mb-1">Ghi chú trích dẫn chi tiết</h4>
+          <p class="text-inkMuted">${card.details}</p>
+        </div>
+      `;
+
+      syncModalLearnedButton();
+      detailModalEl.classList.remove('hidden');
+    }
+
+    function syncModalLearnedButton() {
+      const isLearned = learnedIds.has(currentDetailCardId);
+      modalToggleLearnedBtn.className = `inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold border transition cursor-pointer ${
+        isLearned
+          ? 'bg-berry text-white border-berryDark'
+          : 'bg-ivory text-ink border-mauve hover:bg-white'
+      }`;
+      modalToggleLearnedBtn.innerHTML = isLearned
+        ? '✓ Đã đánh dấu hoàn thành'
+        : 'Đánh dấu đã học thẻ này';
+    }
+
+    document.getElementById('closeDetailModal').addEventListener('click', () => {
+      detailModalEl.classList.add('hidden');
+    });
+
+    detailModalEl.addEventListener('click', (e) => {
+      if (e.target === detailModalEl) detailModalEl.classList.add('hidden');
+    });
+
+    modalToggleLearnedBtn.addEventListener('click', () => {
+      if (!currentDetailCardId) return;
+      if (learnedIds.has(currentDetailCardId)) learnedIds.delete(currentDetailCardId);
+      else learnedIds.add(currentDetailCardId);
+      saveLearned();
+      syncModalLearnedButton();
+      renderCards();
+    });
+
+    document.getElementById('modalAskGeminiBtn').addEventListener('click', () => {
+      const card = CARDS.find(c => c.id === currentDetailCardId);
+      detailModalEl.classList.add('hidden');
+      openGeminiModal();
+      if (card) {
+        handleUserPrompt(`Phân tích kỹ các điểm cần lưu ý tại ${card.source} (${card.title}) trong Nghị định 207/2026/NĐ-CP.`);
+      }
+    });
+
+    // SỰ KIỆN TÌM KIẾM & LỌC
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCards();
+    });
+
+    document.getElementById('resetSearchLink').addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      onlyUnlearned = false;
+      filterLearnedBtn.textContent = 'Lọc chưa học';
+      clearSearchBtn.classList.add('hidden');
+      renderCards();
+    });
+
+    filterLearnedBtn.addEventListener('click', () => {
+      onlyUnlearned = !onlyUnlearned;
+      filterLearnedBtn.textContent = onlyUnlearned ? 'Hiện tất cả' : 'Lọc chưa học';
+      renderCards();
+    });
+
+    // Xác nhận đặt lại tiến độ bằng trạng thái nút
+    let resetConfirmPending = false;
+    const resetBtn = document.getElementById('resetProgressBtn');
+    resetBtn.addEventListener('click', () => {
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        resetBtn.textContent = 'Nhấn lần nữa để xác nhận xóa';
+        resetBtn.classList.add('bg-berry', 'text-white', 'border-berryDark');
+        setTimeout(() => {
+          resetConfirmPending = false;
+          resetBtn.textContent = 'Đặt lại tiến độ';
+          resetBtn.classList.remove('bg-berry', 'text-white', 'border-berryDark');
+        }, 3500);
+      } else {
+        resetConfirmPending = false;
+        resetBtn.textContent = 'Đặt lại tiến độ';
+        resetBtn.classList.remove('bg-berry', 'text-white', 'border-berryDark');
+        learnedIds.clear();
+        saveLearned();
+        renderCards();
+      }
+    });
+
+    // MENU TRÊN ĐIỆN THOẠI
+    const sidebarEl = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    function openMobileSidebar() {
+      sidebarEl.classList.remove('-translate-x-full');
+      sidebarOverlay.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      sidebarEl.classList.add('-translate-x-full');
+      sidebarOverlay.classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+    sidebarOverlay.addEventListener('click', closeMobileSidebar);
+
+    // LOGIC TRỢ LÝ AI GEMINI
+    const geminiModal = document.getElementById('geminiModal');
+    const chatMessages = document.getElementById('chatMessages');
+    const geminiChatForm = document.getElementById('geminiChatForm');
+    const geminiPromptInput = document.getElementById('geminiPromptInput');
+    const apiKeyPanel = document.getElementById('apiKeyPanel');
+    const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
+
+    geminiApiKeyInput.value = localStorage.getItem('nd207_gemini_api_key') || '';
+
+    function openGeminiModal() {
+      geminiModal.classList.remove('hidden');
+      setTimeout(() => geminiPromptInput.focus(), 100);
+    }
+
+    document.getElementById('openGeminiBtn').addEventListener('click', openGeminiModal);
+    document.getElementById('emptyAskGeminiBtn').addEventListener('click', () => {
+      openGeminiModal();
+      if (searchQuery.trim()) {
+        handleUserPrompt(`Tìm trong Nghị định 207/2026/NĐ-CP nội dung liên quan đến: ${searchQuery.trim()}`);
+      }
+    });
+    document.getElementById('closeGeminiModal').addEventListener('click', () => geminiModal.classList.add('hidden'));
+    geminiModal.addEventListener('click', (e) => {
+      if (e.target === geminiModal) geminiModal.classList.add('hidden');
+    });
+
+    document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
+      apiKeyPanel.classList.toggle('hidden');
+    });
+
+    document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+      localStorage.setItem('nd207_gemini_api_key', geminiApiKeyInput.value.trim());
+      apiKeyPanel.classList.add('hidden');
+      appendBotMessage('Đã lưu Gemini API Key cục bộ trên trình duyệt của bạn.');
+    });
+
+    document.querySelectorAll('.quick-prompt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        handleUserPrompt(btn.dataset.q);
+      });
+    });
+
+    function appendUserMessage(text) {
+      const div = document.createElement('div');
+      div.className = 'flex justify-end';
+      div.innerHTML = `<div class="max-w-[85%] bg-berry text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-xs sm:text-sm font-medium shadow-2xs">${text}</div>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function appendBotMessage(htmlContent) {
+      const div = document.createElement('div');
+      div.className = 'flex justify-start';
+      div.innerHTML = `<div class="max-w-[92%] bg-white border border-mauve text-ink rounded-2xl rounded-tl-sm px-4 py-3 text-xs sm:text-sm shadow-2xs space-y-2 leading-relaxed">${htmlContent}</div>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function searchLocalKnowledge(query) {
+      const tokens = query.toLowerCase()
+        .replace(/[.,?!;:()"]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length > 1 && !['là', 'gì', 'như', 'thế', 'nào', 'của', 'và', 'các', 'cho', 'về', 'trong', 'theo', 'nghị', 'định', '207'].includes(w));
+
+      const scored = CARDS.map(card => {
+        const fullText = [card.title, card.summary, card.source, card.badge, card.details, ...card.bullets].join(' ').toLowerCase();
+        let score = 0;
+        tokens.forEach(tok => {
+          if (fullText.includes(tok)) score += 2;
+          if (card.title.toLowerCase().includes(tok) || card.source.toLowerCase().includes(tok)) score += 3;
+        });
+        return { card, score };
+      }).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
+
+      return scored.slice(0, 3).map(s => s.card);
+    }
+
+    async function handleUserPrompt(promptText) {
+      appendUserMessage(promptText);
+      const apiKey = localStorage.getItem('nd207_gemini_api_key') || '';
+      const matchedCards = searchLocalKnowledge(promptText);
+
+      if (apiKey) {
+        const loadingNode = appendBotMessage('<span class="text-inkMuted italic">Đang truy vấn Google Gemini dựa trên dữ liệu Nghị định 207/2026/NĐ-CP...</span>');
+        try {
+          const contextStr = CARDS.map(c => `[${c.source}] ${c.title}: ${c.summary} | ${c.bullets.join(' ; ')} | ${c.details}`).join('\n');
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Bạn là trợ lý chuyên ngành xây dựng. Chỉ trả lời dựa trên nội dung Nghị định 207/2026/NĐ-CP dưới đây, trình bày ngắn gọn bằng gạch đầu dòng và luôn ghi rõ nguồn Điều, Khoản, Trang.\n\nDỮ LIỆU NGHỊ ĐỊNH 207/2026/NĐ-CP:\n${contextStr}\n\nCÂU HỎI: ${promptText}`
+                }]
+              }]
+            })
+          });
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) {
+            loadingNode.querySelector('div').innerHTML = reply
+              .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+              .replace(/\n/g, '<br/>');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return;
+          }
+        } catch (err) {
+          // Chuyển sang công cụ tìm kiếm nội bộ nếu lỗi mạng/key
+        }
+        loadingNode.remove();
+      }
+
+      // Bộ truy xuất thông minh bám sát 100% nội dung Nghị định 207/2026/NĐ-CP
+      if (matchedCards.length === 0) {
+        appendBotMessage(`
+          <p>Không tìm thấy điều khoản khớp trực tiếp với từ khóa trong bộ dữ liệu trích xuất. Bạn hãy thử hỏi theo cụm từ cụ thể trong Nghị định 207/2026/NĐ-CP (ví dụ: <em>"nghiệm thu vật liệu", "24 giờ", "hoàn công", "bảo hành", "sự cố", "nhật ký thi công"</em>).</p>
+          <p class="text-[11px] text-inkMuted pt-1">Hoặc nhấn nút <strong>API Key</strong> ở góc trên để kết nối trực tiếp khóa Google Gemini API của bạn.</p>
+        `);
+        return;
+      }
+
+      const html = matchedCards.map(c => `
+        <div class="p-2.5 rounded-lg bg-ivory border border-mauve space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-ink">${c.title}</span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blush text-ink border border-mauve shrink-0">${c.source}</span>
+          </div>
+          <p class="text-ink font-medium">${c.summary}</p>
+          <ul class="list-disc pl-4 text-inkMuted space-y-0.5">
+            ${c.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      appendBotMessage(`
+        <div class="text-[11px] font-bold text-berry uppercase tracking-wide">Kết quả trích xuất từ Nghị định 207/2026/NĐ-CP:</div>
+        ${html}
+        <div class="pt-1 flex items-center justify-between text-[11px] text-inkMuted">
+          <span>Nguồn: Nghị định 207/2026/NĐ-CP (15/6/2026)</span>
+          <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="text-berry font-bold hover:underline">Hỏi tiếp trên Gemini ↗</a>
+        </div>
+      `);
+    }
+
+    geminiChatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = geminiPromptInput.value.trim();
+      if (!val) return;
+      geminiPromptInput.value = '';
+      handleUserPrompt(val);
+    });
+
+    // KHỞI TẠO BAN ĐẦU
+    updateProgressUI();
+    renderNav();
+    renderCards();
+  </script>
+</body>
+</html>
